@@ -1,0 +1,46 @@
+# 生产环境配置
+# 启动方式：java -jar career-pilot.jar --spring.profiles.active=prod
+# 所有敏感项强制从环境变量读取，无默认值——忘配会启动失败，避免带着弱密钥上线。
+
+spring:
+  application:
+    name: career-pilot
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/career_pilot?serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+# 无默认值：未设置 JWT_SECRET 时应用启动即失败
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: 86400000
+
+siliconflow:
+  api-key: ${SILICONFLOW_API_KEY:}
+  model: ${SILICONFLOW_MODEL:Pro/deepseek-ai/DeepSeek-V3.2}
+
+# 简历存储目录用绝对路径，避免不同启动目录下文件散落
+resume:
+  storage-dir: ${RESUME_STORAGE_DIR:/opt/career-pilot/uploads/resumes}
+
+# 生产日志：只打印警告和错误，避免刷屏
+logging:
+  level:
+    root: WARN
+    com.example.career_pilot: INFO

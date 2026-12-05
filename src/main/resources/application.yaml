@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: career-pilot
+  datasource:
+    url: jdbc:mysql://localhost:3306/career_pilot?serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+# 本地开发用默认值，仅用于跑起来；生产环境请走 application-prod.yaml（强制 JWT_SECRET，无默认值）
+jwt:
+  secret: ${JWT_SECRET:career-pilot-local-dev-only-secret-change-me-2026}
+  expiration-ms: 86400000
+siliconflow:
+  api-key: ${SILICONFLOW_API_KEY:}
+  model: ${SILICONFLOW_MODEL:Pro/deepseek-ai/DeepSeek-V3.2}
+
