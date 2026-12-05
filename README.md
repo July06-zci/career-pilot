@@ -72,6 +72,9 @@ career-pilot/
 │   ├── application.yaml        本地开发配置
 │   └── application-prod.yaml   生产配置（敏感项强制环境变量）
 ├── src/test/java/              单元测试 + 集成测试
+├── sql/
+│   ├── schema.sql              建库建表脚本（14 张表）
+│   └── data.sql                示例数据（角色 / 测试账号 / 示例岗位）
 ├── frontend/                   Vue 3 前端（Vite）
 ├── uploads/                    本地简历存储（已 gitignore）
 ├── 启动项目.bat                Windows 一键启动后端 + 前端
@@ -88,11 +91,15 @@ career-pilot/
 
 ### 1. 准备数据库与缓存
 
-```sql
-CREATE DATABASE career_pilot DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```bash
+# 建库 + 建表（14 张表）
+mysql -uroot -p < sql/schema.sql
+
+# 可选：导入示例数据（3 个角色、2 个测试账号、1 家企业、6 个岗位）
+mysql -uroot -p career_pilot < sql/data.sql
 ```
 
-> 仓库暂未附带 DDL 脚本，表结构以各模块实体类的 `@TableName` / 字段定义为准（后续会补 `schema.sql`，欢迎 PR）。
+`sql/schema.sql` 会自己创建 `career_pilot` 库，表结构与代码中的实体一一对应；`sql/data.sql` 让你不必手动注册就能登录看效果。
 
 Redis 默认连 `127.0.0.1:6379`，本地无密码即可直接启动。
 
@@ -126,7 +133,7 @@ npm run dev
 | 求职者 | `interview_test_1201` | `test123456` |
 | 招聘方 | `match_hr_1201` | `test123456` |
 
-> 这些账号来自本地开发数据库，新环境请自行注册或导入数据。
+> 这两个账号来自 `sql/data.sql`，密码是 BCrypt 哈希存的，导入后即可直接登录。
 
 ## 配置说明
 
@@ -175,7 +182,7 @@ cd frontend && npm ci && npm run build   # 产物在 frontend/dist，交给 Ngin
 
 ## 已知限制 / Roadmap
 
-- [ ] 补充 SQL DDL 与初始化数据脚本
+- [x] 补充 SQL DDL 与初始化数据脚本（`sql/schema.sql`、`sql/data.sql`）
 - [ ] 简历解析支持更多格式（目前以 PDF 为主）
 - [ ] AI 任务改为异步队列，支持长文本流式返回
 - [ ] 补充前端单元测试与 E2E
