@@ -1,6 +1,7 @@
 # CareerPilot · AI 智能求职招聘平台
 
 <p>
+  <a href="https://github.com/July06-zci/career-pilot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/July06-zci/career-pilot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Java" src="https://img.shields.io/badge/Java-21-orange">
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F">
   <img alt="Vue" src="https://img.shields.io/badge/Vue-3-42B883">
